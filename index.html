@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Calculator</title>
+  <style>
+    body {
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      height:100vh;
+      background:#111;
+      color:white;
+    }
+    .calc { background:#222; padding:20px; }
+    input { width:100%; margin-bottom:10px; }
+    button { width:22%; margin:2px; }
+  </style>
+</head>
+<body>
+
+<div class="calc">
+  <input id="display" disabled>
+
+  <button onclick="add('1')">1</button>
+  <button onclick="add('2')">2</button>
+  <button onclick="add('+')">+</button>
+  <button onclick="calculate()">=</button>
+
+</div>
+
+<script>
+function add(v){ document.getElementById('display').value+=v; }
+function calculate(){
+  document.getElementById('display').value =
+  eval(document.getElementById('display').value);
+}
+</script>
+
+</body>
+</html>
